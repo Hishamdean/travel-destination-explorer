@@ -37,10 +37,10 @@ function Dashboard(): React.JSX.Element {
     <div className="h-screen flex flex-col md:flex-row overflow-hidden">
       {/* Left panel */}
       <div className="relative w-full md:w-1/2 flex flex-1 p-4 flex-col items-center justify-center">
-        <div className=" mb-4">
+        <div className="w-full flex justify-start mb-4">
           <button
             onClick={handleOnClickBack}
-            className="absolute top-4 bg-secondary-theme text-center border border-[#0b333f] rounded-full py-2 px-4 left-4 text-2xl font-bold"
+            className="bg-secondary-theme text-center border border-[#0b333f] rounded-full py-2 px-4 text-2xl font-bold"
           >
             Logout
           </button>
