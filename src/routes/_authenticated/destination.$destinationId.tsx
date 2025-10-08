@@ -1,10 +1,11 @@
 import { useCallback, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { destinations } from "../../shared/api/mockData";
 import dayjs from "../../lib/dayjs";
 import { openGoogleCalendar } from "../../utils/googleCalendar";
 import { defaultImage } from "../../features/dashboard/components/DestinationCard";
 import GoogleMaps from "../../shared/components/GoogleMaps";
+import { getDestinationOptions } from "../../features/destinations/api/queries";
+import { useSuspenseQuery } from "@tanstack/react-query";
 
 export const Route = createFileRoute(
   "/_authenticated/destination/$destinationId",
@@ -16,8 +17,10 @@ function DestinationDetail(): React.JSX.Element {
   const { destinationId } = Route.useParams();
   const navigate = Route.useNavigate();
 
-  // NOTE: to mock a details api when needing to call real data
-  const destination = destinations.find((d) => d.id === destinationId);
+  const { data: destination } = useSuspenseQuery(
+    getDestinationOptions(destinationId),
+  );
+
   const [imageSrc, setImageSrc] = useState<string | undefined>(
     destination?.image,
   );
