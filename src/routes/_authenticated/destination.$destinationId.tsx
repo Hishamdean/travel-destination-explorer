@@ -4,6 +4,7 @@ import { destinations } from "../../shared/api/mockData";
 import dayjs from "../../lib/dayjs";
 import { openGoogleCalendar } from "../../utils/googleCalendar";
 import { defaultImage } from "../../features/dashboard/components/DestinationCard";
+import GoogleMaps from "../../shared/components/GoogleMaps";
 
 export const Route = createFileRoute(
   "/_authenticated/destination/$destinationId",
@@ -103,16 +104,10 @@ function DestinationDetail(): React.JSX.Element {
 
             <div className="bg-white rounded-lg p-4 shadow-sm space-y-2">
               <h2 className="text-lg font-semibold mb-3">Location Details</h2>
-              <div className="text-sm md:text-base text-gray-600 space-y-1">
-                <p className="flex items-center">
-                  <span className="font-medium mr-2">Latitude:</span>
-                  {destination.location.latitude}
-                </p>
-                <p className="flex items-center">
-                  <span className="font-medium mr-2">Longitude:</span>
-                  {destination.location.longitude}
-                </p>
-              </div>
+              <GoogleMaps
+                latitude={destination.location.latitude}
+                longitude={destination.location.longitude}
+              />
             </div>
 
             <div className="bg-white rounded-lg p-4 shadow-sm">
