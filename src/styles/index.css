@@ -1,0 +1,15 @@
+@import url("https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100;200;300;400;500;600;700;800;900&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-main-theme: #faf4ed;
+  --color-secondary-theme: #baeb1e;
+  --color-foreground: #0b333f;
+  --font-sans: "Lexend Deca", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply text-foreground;
+  }
+}
