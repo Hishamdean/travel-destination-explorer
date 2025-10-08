@@ -31,6 +31,7 @@ const DestinationCard = ({
           // alt={name} NOTE: not adding the alt here just cause the name is attached still to the image and wanna avoid duplicating name print here
           className="absolute inset-0 w-full h-full object-cover"
           onError={handleImageError}
+          loading="lazy"
         />
       </div>
       <div className="bg-black opacity-80 -mt-8 rounded-b-md">
