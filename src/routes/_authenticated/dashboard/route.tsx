@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { getDestinationListOptions } from "../../../features/dashboard/api/queries";
+import {
+  getDestinationListOptions,
+  getGoogleCalendarOptions,
+} from "../../../features/dashboard/api/queries";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import DestinationCard from "../../../features/dashboard/components/DestinationCard";
 import { useCallback } from "react";
@@ -16,6 +19,9 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 function Dashboard(): React.JSX.Element {
   const navigate = Route.useNavigate();
   const { data: destinations } = useSuspenseQuery(getDestinationListOptions());
+  const { data: googleCalendarUrl } = useSuspenseQuery(
+    getGoogleCalendarOptions(),
+  );
 
   const handleDestinationClick = useCallback(
     (destinationId: string) => {
@@ -47,7 +53,7 @@ function Dashboard(): React.JSX.Element {
         </div>
         {/* NOTE: this is just placeholder, if this a full auth situation, then we would just read from users email directly */}
         {/* NOTE: hence why no data is reflected in the current calendar, as it is a dummy calendar */}
-        <GoogleCalendar calendarUrl="https://calendar.google.com/calendar/embed?src=youremail%40gmail.com&ctz=Asia%2FKuala_Lumpur" />
+        <GoogleCalendar calendarUrl={googleCalendarUrl} />
       </div>
       {/* Right panel */}
       <div className="w-full md:w-1/2 overflow-y-auto no-scrollbar justify-center bg-main-theme items-center flex flex-2 md:flex-1 flex-col space-y-4 p-4">

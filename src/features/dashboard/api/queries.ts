@@ -14,3 +14,15 @@ export function getDestinationListOptions() {
     },
   });
 }
+
+export function getGoogleCalendarOptions() {
+  return queryOptions({
+    queryKey: ["your-email"],
+    queryFn() {
+      const url =
+        "https://calendar.google.com/calendar/embed?src=youremail%40gmail.com&ctz=Asia%2FKuala_Lumpur";
+
+      return url;
+    },
+  });
+}
